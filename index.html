@@ -1,0 +1,59 @@
+<html>
+<head>
+
+    <title>Generatore di Numeri Casuali</title>
+    <style>
+        .pallina {
+            width: 120px;
+            height: 120px;
+            background-color: grey;
+            border-radius: 50%;
+            margin: 20px auto;
+        }
+        #numero {
+            color: blue;
+            font-size: large;
+        }
+    </style>
+</head>
+<body>
+    <p>Genera un numero casuale tra 1 e 90 e cambia il colore delle palline.</p>
+    <button onclick="generatoreCasuale()">Genera Numero</button>
+    <div id="numero">----</div>
+
+    <div class="pallina" id="pallina1"></div>
+    <div class="pallina" id="pallina2"></div>
+    <div class="pallina" id="pallina3"></div>
+
+    <script>
+        function generatoreCasuale() {
+            let numerocasuale = Math.floor(Math.random() * 90) + 1;
+            
+            let elemento = document.getElementById("numero");
+            elemento.innerHTML = numerocasuale;
+
+            let pallina1 = document.getElementById("pallina1");
+            let pallina2 = document.getElementById("pallina2");
+            let pallina3 = document.getElementById("pallina3");
+
+            if (numerocasuale < 30) {
+
+                pallina1.style.backgroundColor = "blue";
+                pallina2.style.backgroundColor = "blue";
+                pallina3.style.backgroundColor = "blue";
+            } else if (numerocasuale >= 30 && numerocasuale <= 60) {
+
+                pallina1.style.backgroundColor = "green";
+                pallina2.style.backgroundColor = "green";
+                pallina3.style.backgroundColor = "green";
+            } else if (numerocasuale > 60) {
+
+                pallina1.style.backgroundColor = "red";
+                pallina2.style.backgroundColor = "red";
+                pallina3.style.backgroundColor = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
